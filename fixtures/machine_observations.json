@@ -1,0 +1,114 @@
+{
+  "synthetic_fixture": true,
+  "provenance": "synthetic-cache-fixture",
+  "warning": "Every candidate below is a hand-authored synthetic machine-observation fixture. None of it comes from a real model, real upload, real frame, or real sign.",
+  "upstream_group_map": {
+    "synth_upload_northlake_primary": "synth_src_northlake",
+    "synth_upload_northlake_reupload": "synth_src_northlake",
+    "synth_upload_beishan_primary": "synth_src_beishan",
+    "synth_upload_orchard_primary": "synth_src_orchard",
+    "synth_upload_quay_primary": "synth_src_quay"
+  },
+  "candidates": [
+    {
+      "synthetic_fixture": true,
+      "observation_id": "synth_obs_northlake_a_left",
+      "upload_id": "synth_upload_northlake_primary",
+      "scene_id": "northlake",
+      "time_sec": 12.5,
+      "bbox_xyxy": [44, 78, 262, 146],
+      "text": "North Lake Rd",
+      "predicted_categories": ["street_name"]
+    },
+    {
+      "synthetic_fixture": true,
+      "observation_id": "synth_obs_northlake_a_right",
+      "upload_id": "synth_upload_northlake_primary",
+      "scene_id": "northlake",
+      "time_sec": 12.5,
+      "bbox_xyxy": [356, 118, 600, 184],
+      "text": "North Lake Rd",
+      "predicted_categories": ["street_name"]
+    },
+    {
+      "synthetic_fixture": true,
+      "observation_id": "synth_obs_northlake_b_left",
+      "upload_id": "synth_upload_northlake_reupload",
+      "scene_id": "northlake",
+      "time_sec": 12.5,
+      "bbox_xyxy": [44, 78, 262, 146],
+      "text": "North Lake Rd",
+      "predicted_categories": ["street_name"]
+    },
+    {
+      "synthetic_fixture": true,
+      "observation_id": "synth_obs_northlake_b_right",
+      "upload_id": "synth_upload_northlake_reupload",
+      "scene_id": "northlake",
+      "time_sec": 12.5,
+      "bbox_xyxy": [356, 118, 600, 184],
+      "text": "North Lake Rd",
+      "predicted_categories": ["street_name"]
+    },
+    {
+      "synthetic_fixture": true,
+      "observation_id": "synth_obs_beishan_primary_1",
+      "upload_id": "synth_upload_beishan_primary",
+      "scene_id": "beishan",
+      "time_sec": 3.75,
+      "bbox_xyxy": [66.9, 192.8, 282.7, 262.2],
+      "text": "北山 / Beishan",
+      "predicted_categories": ["street_name"]
+    },
+    {
+      "synthetic_fixture": true,
+      "observation_id": "synth_obs_orchard_primary_digits",
+      "upload_id": "synth_upload_orchard_primary",
+      "scene_id": "orchard",
+      "time_sec": 20.0,
+      "bbox_xyxy": [70, 88, 214, 138],
+      "text": "2026",
+      "predicted_categories": ["route_direction"]
+    },
+    {
+      "synthetic_fixture": true,
+      "observation_id": "synth_obs_orchard_primary_route",
+      "upload_id": "synth_upload_orchard_primary",
+      "scene_id": "orchard",
+      "time_sec": 20.0,
+      "bbox_xyxy": [358, 168, 586, 238],
+      "text": "Orchard Gate",
+      "predicted_categories": ["route_direction"]
+    },
+    {
+      "synthetic_fixture": true,
+      "observation_id": "synth_obs_quay_primary_traffic",
+      "upload_id": "synth_upload_quay_primary",
+      "scene_id": "quay",
+      "time_sec": 7.25,
+      "bbox_xyxy": [48, 82, 234, 146],
+      "text": "No Entry",
+      "predicted_categories": ["traffic_rule"]
+    },
+    {
+      "synthetic_fixture": true,
+      "observation_id": "synth_obs_quay_primary_wayfinding",
+      "upload_id": "synth_upload_quay_primary",
+      "scene_id": "quay",
+      "time_sec": 7.25,
+      "bbox_xyxy": [376, 88, 576, 152],
+      "text": "Ferry Steps",
+      "predicted_categories": ["public_wayfinding"]
+    },
+    {
+      "synthetic_fixture": true,
+      "observation_id": "synth_obs_quay_primary_conflict",
+      "upload_id": "synth_upload_quay_primary",
+      "scene_id": "quay",
+      "time_sec": 7.25,
+      "bbox_xyxy": [150, 216, 404, 280],
+      "text": "Old Mill Lane",
+      "predicted_categories": ["street_name", "public_wayfinding"]
+    }
+  ]
+}
