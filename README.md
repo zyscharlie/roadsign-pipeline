@@ -2,11 +2,24 @@
 
 Trace a proposed sign from a frame to a crop, keep every recorded sighting of a repeated JPEG and check the result before sharing annotations. This repository includes an offline example, the local screening pipeline, a release builder and a validator.
 
-[Road Sign Observations v0.1](https://huggingface.co/datasets/Gulbantongut/roadsign-observations) has **8,747 observations → 8,713 distinct crop hashes → 461 source uploads**. It contains machine-generated boxes and weak categories. Real imagery, text predictions and reviewer notes stay outside the public release.
+[Road Sign Observations](https://huggingface.co/datasets/Gulbantongut/roadsign-observations) has **8,747 observations → 8,713 distinct crop hashes → 461 source uploads**. It contains machine-generated boxes and weak categories. Real imagery, text predictions and reviewer notes stay outside the public release.
 
 ![Fictional Beishan street scene and its extracted bilingual sign](demo-preview.png)
 
 *An entirely synthetic frame on the left and its crop on the right. The example draws both Chinese glyphs with vector strokes.*
+
+## New in v0.2 · Paired views
+
+Keep the original sign at its native size and see more of the street around it. The [context table](https://huggingface.co/datasets/Gulbantongut/roadsign-observations) uses one row per distinct crop hash. Across 8,713 targets, 7,499 fit a 2× view and another 432 fit a 1.5× view. The remaining 782 keep just the tight crop. These counts describe geometric fit. The wider view can add a lane arrow, another sign or irrelevant background. It cannot restore unreadable text.
+
+Run the following after installing Pillow to try the complete local workflow on fictional pictures.
+
+```sh
+python3 demo.py --out example
+python3 context_pairs.py example --out pairs
+```
+
+Open `pairs/index.html` in a browser. The viewer supports touch navigation, ID search, a target outline and a JSON export of flagged items. The demo has one expanded view and six tight-only examples. Flags remain in memory until you leave the page. Export them before closing. [See the full guide](CONTEXT.md) for the three-table index and batch export.
 
 ## Try it offline
 
@@ -26,7 +39,7 @@ The example was checked with Python 3.9.6 and Pillow 11.3.0. Different rendering
 
 ## Use the real index
 
-Put the two downloaded JSONL files in `annotations/`. These commands require only the Python standard library.
+Put the original observations and crops JSONL files in `annotations/`. These commands require only the Python standard library.
 
 ```sh
 python3 validate.py --observations annotations/observations.jsonl --crops annotations/crops.jsonl

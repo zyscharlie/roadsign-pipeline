@@ -15,3 +15,5 @@ replay/
 *.har
 *.zip
 .env*
+pairs/
+road-sign-photos/

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src file: 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<title>Road signs · Paired views</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f6f5ef;color:#192d30;margin:0;font:16px/1.42 system-ui,sans-serif}
+header{background:#153236;color:#fff;letter-spacing:.01em}
+main,header div{max-width:1150px;margin:auto;padding:15px 24px}
+header div,.tools,.strip,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header strong{margin-right:auto;font-size:18px}
+small{font-size:13px}button,input,select{font:inherit;color:inherit;border:1px solid #b4c3c0;background:#fff;border-radius:7px;padding:9px;min-height:44px;min-width:0}
+button{cursor:pointer;font-weight:600;padding-inline:18px}button:disabled{opacity:.48;cursor:default}
+button:not(:disabled):hover{border-color:#245e62}input[type=search]{width:210px;max-width:100%}
+button[aria-pressed=true],#next{background:#095851;color:white;border-color:#095851}
+#flag[aria-pressed=true]{background:#933b18;border-color:#933b18}
+#views{display:grid;grid-template-columns:34% 1fr;gap:14px;margin:16px 0}
+figure{margin:0;min-width:0}figcaption{font-size:14px;font-weight:650;margin-bottom:7px}
+.well{background:#e3e5df;border-radius:9px;display:grid;place-items:center;height:clamp(200px,49vh,535px);padding:10px}
+.stage{position:relative}img{display:block;width:100%;height:100%}
+#box{position:absolute;outline:2px solid #ffcc55;box-shadow:0 0 0 3px #152628;pointer-events:none}
+#reason{font-weight:500;text-align:center;max-width:28ch}
+#where{font-variant-numeric:tabular-nums;margin-left:auto}#info{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#bad{color:#8d3119}.strip{margin:12px 0 16px}.strip button{flex:1}
+footer{border-top:1px solid #c7d2cd;padding-top:12px;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:660px){
+main,header div{padding:9px 12px}.tools,footer,.strip{gap:6px}
+header strong{font-size:16px}.tools>*{font-size:14px}
+#views{grid-template-columns:1fr;gap:6px;margin:9px 0}
+.well{height:clamp(98px,16svh,160px)}figure+figure .well{height:clamp(138px,30svh,290px)}
+button{padding:6px 9px}#scope,#q{flex:1;width:46%;padding:6px}
+.strip{margin:8px 0}.strip button{font-size:15px}figcaption{font-size:13px;margin:0 0 3px}
+#info,footer{font-size:13px}footer button{min-height:40px}#where{margin:0}
+}
+</style>
+<header><div><strong>Road signs · Paired views</strong><small id="where" aria-live="polite"></small></div></header>
+<main>
+<div class="tools">
+<select id="scope" aria-label="Select images">
+<option value="all">All signs</option><option value="wide">With context</option>
+<option value="small">1.5× margin</option><option value="neighbor">Neighboring signs</option>
+<option value="tight">Tight only</option><option value="risk">Corner warning</option>
+<option value="flags">Flagged</option>
+</select>
+<input id="q" type="search" placeholder="Image or video ID" aria-label="Find by ID">
+</div>
+<div id="stage">
+<div id="views">
+<figure><figcaption id="smallLabel">Tight</figcaption><div class="well"><div class="stage" id="left"><img id="tight" alt="Tight sign"></div></div></figure>
+<figure><figcaption id="wideLabel">Context</figcaption><div class="well"><div class="stage" id="right"><img id="wide" alt="Context"><div id="box" hidden></div></div><div id="reason"></div></div></figure>
+</div>
+<div class="strip"><button id="prev">← Back</button><button id="flag" aria-pressed="false">Flag</button><button id="next">Next →</button></div>
+<p id="bad" hidden>Image missing. Extract the ZIP and keep both image folders beside this page.</p>
+<div id="info"></div>
+</div>
+<p id="empty" hidden>No matching images. Try another view or clear the search.</p>
+<footer><button id="mark" aria-pressed="false">Show target</button><button id="save">Export flags</button><span>Local only · Save flags before closing.</span></footer>
+</main>
+<script type="application/json" id="data">__PAIR_DATA__</script>
+<script>
+const $=id=>document.getElementById(id),rows=JSON.parse($('data').textContent);
+let filtered=rows,i=0,outline=false,flags=new Set();
+const size=(w,h)=>w+' × '+h+' px';
+function fit(el,w,h){
+ const ratio=Math.min((el.parentNode.clientWidth-22)/w,(el.parentNode.clientHeight-22)/h,4);
+ el.style.width=w*ratio+'px';el.style.height=h*ratio+'px';
+}
+function render(){
+ const r=filtered[i],n=filtered.length;
+ $('stage').hidden=!r;$('empty').hidden=!!r;
+ $('where').textContent=(n?i+1:0)+' / '+n.toLocaleString('en-US');
+ $('save').textContent='Export flags ('+flags.size+')';$('save').disabled=!flags.size;
+ if(!r)return;
+ const [a,b,c,d]=r.target_xyxy,[x,y,X,Y]=r.view_xyxy,w=X-x,h=Y-y,wide=!!r.context_file;
+ $('bad').hidden=true;
+ $('tight').src=r.tight_file;
+ $('smallLabel').textContent='Tight · '+size(c-a,d-b);
+ fit($('left'),c-a,d-b);
+ $('right').hidden=!wide;$('reason').hidden=wide;
+ $('wideLabel').textContent=wide?r.scale+'× context · '+size(w,h):'Tight only';
+ if(wide){
+  $('wide').src=r.context_file;
+  fit($('right'),w,h);
+  Object.assign($('box').style,{left:a/w*100+'%',top:b/h*100+'%',width:(c-a)/w*100+'%',height:(d-b)/h*100+'%'});
+ }else{$('reason').textContent=r.status==='corner'?'The wider view reaches a reserved corner.':r.status==='edge'?'The wider view crosses the frame edge.':'No extra pixels at this scale.'}
+ $('box').hidden=!outline||!wide;
+ $('mark').disabled=!wide;$('mark').textContent=outline?'Hide target':'Show target';
+ $('mark').setAttribute('aria-pressed',String(outline));
+ $('info').textContent=[r.observation_id,r.source_id,r.time_sec+' s',r.split,r.added_neighbors?r.added_neighbors+' additional labeled sign(s)':'',r.tight_corner?'Check original corner':''].filter(Boolean).join(' · ');
+ const on=flags.has(r.observation_id);
+ $('flag').textContent=on?'Flagged ✓':'Flag';$('flag').setAttribute('aria-pressed',String(on));
+ $('prev').disabled=$('next').disabled=n<2;
+}
+function filter(){
+ const q=$('q').value.toLowerCase().trim(),key=$('scope').value;
+ filtered=rows.filter(r=>(r.observation_id+' '+r.source_id).toLowerCase().includes(q)&&
+  ({all:true,wide:r.context_file,small:r.scale===1.5,neighbor:r.added_neighbors,tight:!r.context_file,risk:r.tight_corner,flags:flags.has(r.observation_id)})[key]);
+ i=0;render();
+}
+$('scope').onchange=$('q').oninput=filter;
+$('prev').onclick=()=>{i=(i+filtered.length-1)%filtered.length;render()};
+$('next').onclick=()=>{i=(i+1)%filtered.length;render()};
+$('mark').onclick=()=>{outline=!outline;render()};
+$('flag').onclick=()=>{
+ const id=filtered[i].observation_id;
+ if(flags.has(id))flags.delete(id);else flags.add(id);
+ if($('scope').value==='flags'){filtered.splice(i,1);i=Math.max(0,Math.min(i,filtered.length-1))}
+ render()
+};
+$('save').onclick=()=>{
+ const link=document.createElement('a'),out=rows.filter(r=>flags.has(r.observation_id));
+ link.download='flagged-signs.json';link.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+};
+$('tight').onerror=$('wide').onerror=()=>{$('bad').hidden=false};
+window.onresize=render;
+document.onkeydown=e=>{if(/INPUT|SELECT/.test(e.target.tagName)||!filtered.length)return;
+ if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click()};
+render();
+</script>
+</html>
